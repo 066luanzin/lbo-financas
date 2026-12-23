@@ -198,6 +198,14 @@ struct ConfigView: View {
                         if let url = CSV.gerar(transacoes) { exportar = ArquivoExportado(url: url) }
                     }
                     Divisor()
+                    // tudo (transações, contas, cartões, caixinhas...) no formato que o site importa
+                    LinhaConfig(titulo: "Exportar todos os dados (pro site)", icone: "square.and.arrow.up.on.square") {
+                        if let json = try? JSONEncoder().encode(Backup.montar(ctx)) {
+                            let url = FileManager.default.temporaryDirectory.appending(path: "lbo-dados.json")
+                            if (try? json.write(to: url)) != nil { exportar = ArquivoExportado(url: url) }
+                        }
+                    }
+                    Divisor()
                     LinhaConfig(titulo: "Importar transações (CSV)", icone: "square.and.arrow.down") { importar = true }
                 }
 
